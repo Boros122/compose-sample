@@ -12,6 +12,8 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.launchIn
+import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -34,17 +36,15 @@ class ItemListViewModel @Inject constructor(
         viewModelScope.launch {
             fetchItemList()
         }
-        viewModelScope.launch {
-            observeItemListInteractor
-                .invoke()
-                .collect { itemList ->
-                    _state.update {
-                        it.copy(
-                            itemListState = ItemListState.ListLoaded(itemList)
-                        )
-                    }
-                }
-        }
+        observeItemListInteractor
+            .invoke()
+            .onEach { itemList ->
+                _state.update {
+                    it.copy(
+                        itemListState = ItemListState.ListLoaded(itemList)
+                    )
+                } }
+            .launchIn(viewModelScope)
     }
 
     fun onAction(action: ItemListAction) {

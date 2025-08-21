@@ -17,7 +17,7 @@ import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.tooling.preview.PreviewParameterProvider
 import androidx.compose.ui.unit.dp
 import com.example.app.core.presentation.components.button.base.ButtonSize
-import com.example.app.sampleFeature.domain.Item
+import com.example.app.sampleFeature.domain.model.Item
 import com.example.app.sampleFeature.presentation.components.FavoriteButton
 import com.example.app.sampleFeature.presentation.list.ItemListAction
 import com.example.app.ui.theme.ComposeSampleAppTheme

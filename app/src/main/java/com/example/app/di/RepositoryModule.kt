@@ -1,7 +1,7 @@
 package com.example.app.di
 
 import com.example.app.sampleFeature.data.service.DefaultItemRepository
-import com.example.app.sampleFeature.domain.ItemRepository
+import com.example.app.sampleFeature.domain.repository.ItemRepository
 import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn

@@ -4,8 +4,10 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.app.core.domain.onError
 import com.example.app.core.presentation.toUiText
-import com.example.app.sampleFeature.domain.Item
-import com.example.app.sampleFeature.domain.ItemRepository
+import com.example.app.sampleFeature.domain.interactor.FetchItemListInteractor
+import com.example.app.sampleFeature.domain.interactor.ObserveItemListInteractor
+import com.example.app.sampleFeature.domain.interactor.ToggleFavoriteInteractor
+import com.example.app.sampleFeature.domain.model.Item
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -17,7 +19,9 @@ import javax.inject.Inject
 
 @HiltViewModel
 class ItemListViewModel @Inject constructor(
-    private val itemRepository: ItemRepository,
+    private val fetchItemListInteractor: FetchItemListInteractor,
+    private val observeItemListInteractor: ObserveItemListInteractor,
+    private val toggleFavoriteInteractor: ToggleFavoriteInteractor,
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(ItemListUIState())
@@ -31,8 +35,8 @@ class ItemListViewModel @Inject constructor(
             fetchItemList()
         }
         viewModelScope.launch {
-            itemRepository
-                .observeItemList()
+            observeItemListInteractor
+                .invoke()
                 .collect { itemList ->
                     _state.update {
                         it.copy(
@@ -56,7 +60,8 @@ class ItemListViewModel @Inject constructor(
     private fun fetchItemList() {
         viewModelScope.launch {
             startLoading()
-            itemRepository.fetchItemList()
+            fetchItemListInteractor
+                .invoke()
                 .onError { error ->
                     _events.send(ItemListEvents.Error(error.toUiText()))
                 }
@@ -66,7 +71,7 @@ class ItemListViewModel @Inject constructor(
 
     private fun toggleFavorite(item: Item) {
         viewModelScope.launch {
-            itemRepository.toggleItemFavoriteStatus(item.id)
+            toggleFavoriteInteractor.invoke(item.id)
         }
     }
 

@@ -1,6 +1,6 @@
 package com.example.app.sampleFeature.presentation.list
 
-import com.example.app.sampleFeature.domain.Item
+import com.example.app.sampleFeature.domain.model.Item
 
 data class ItemListUIState(
     val itemListState: ItemListState = ItemListState.ListLoaded(),

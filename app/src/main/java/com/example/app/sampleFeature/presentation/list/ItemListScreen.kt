@@ -24,7 +24,7 @@ import com.example.app.core.presentation.components.dialog.ErrorAlertDialog
 import com.example.app.core.presentation.components.dialog.ErrorAlertDialogModel
 import com.example.app.core.presentation.components.loading.LoadingOverlay
 import com.example.app.core.presentation.event.ObserveAsEvents
-import com.example.app.sampleFeature.domain.Item
+import com.example.app.sampleFeature.domain.model.Item
 import com.example.app.sampleFeature.presentation.list.components.ItemList
 import com.example.app.ui.theme.ComposeSampleAppTheme
 import com.example.app.ui.theme.DS

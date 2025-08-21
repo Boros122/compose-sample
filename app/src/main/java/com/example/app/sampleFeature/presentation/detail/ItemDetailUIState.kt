@@ -1,6 +1,6 @@
 package com.example.app.sampleFeature.presentation.detail
 
-import com.example.app.sampleFeature.domain.Item
+import com.example.app.sampleFeature.domain.model.Item
 
 data class ItemDetailUIState(
     val itemDetailState: ItemDetailState = ItemDetailState.ItemDetailEmpty,

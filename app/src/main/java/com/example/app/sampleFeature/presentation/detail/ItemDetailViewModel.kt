@@ -8,8 +8,10 @@ import com.example.app.core.domain.onError
 import com.example.app.core.domain.onSuccess
 import com.example.app.core.presentation.toUiText
 import com.example.app.navigation.NavigationRoute
-import com.example.app.sampleFeature.domain.Item
-import com.example.app.sampleFeature.domain.ItemRepository
+import com.example.app.sampleFeature.domain.interactor.FetchItemDetailInteractor
+import com.example.app.sampleFeature.domain.interactor.GetItemByIdInteractor
+import com.example.app.sampleFeature.domain.interactor.ToggleFavoriteInteractor
+import com.example.app.sampleFeature.domain.model.Item
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -20,7 +22,9 @@ import javax.inject.Inject
 
 @HiltViewModel
 class ItemDetailViewModel @Inject constructor(
-    private val itemRepository: ItemRepository,
+    private val fetchItemDetailInteractor: FetchItemDetailInteractor,
+    private val getItemByIdInteractor: GetItemByIdInteractor,
+    private val toggleFavoriteInteractor: ToggleFavoriteInteractor,
     savedStateHandle: SavedStateHandle,
 ) : ViewModel() {
 
@@ -48,15 +52,15 @@ class ItemDetailViewModel @Inject constructor(
 
     private fun fetchItemDetail() {
         viewModelScope.launch {
-            val item = itemRepository.getItemById(route.id)
+            val item = getItemByIdInteractor.invoke(route.id)
             if (item != null && item.weight != null && item.height != null) {
                 _state.update {
                     it.copy(itemDetailState = ItemDetailState.ItemDetailLoaded(item))
                 }
             } else {
                 startLoading()
-                itemRepository
-                    .fetchItemDetail(route.id)
+                fetchItemDetailInteractor
+                    .invoke(route.id)
                     .onSuccess { item ->
                         _state.update {
                             it.copy(itemDetailState = ItemDetailState.ItemDetailLoaded(item))
@@ -72,11 +76,13 @@ class ItemDetailViewModel @Inject constructor(
 
     private fun toggleFavorite(item: Item) {
         viewModelScope.launch {
-            itemRepository.toggleItemFavoriteStatus(item.id)?.let { item ->
-                _state.update {
-                    it.copy(itemDetailState = ItemDetailState.ItemDetailLoaded(item))
+            toggleFavoriteInteractor
+                .invoke(item.id)
+                ?.let { item ->
+                    _state.update {
+                        it.copy(itemDetailState = ItemDetailState.ItemDetailLoaded(item))
+                    }
                 }
-            }
         }
     }
 

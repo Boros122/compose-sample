@@ -1,4 +1,4 @@
-package com.example.app.sampleFeature.domain
+package com.example.app.sampleFeature.domain.model
 
 data class Item(
     val id: String,

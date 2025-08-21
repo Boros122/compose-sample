@@ -7,8 +7,8 @@ import com.example.app.sampleFeature.data.database.dao.ItemDao
 import com.example.app.sampleFeature.data.mappers.toDomain
 import com.example.app.sampleFeature.data.mappers.toEntity
 import com.example.app.sampleFeature.data.network.ItemApi
-import com.example.app.sampleFeature.domain.Item
-import com.example.app.sampleFeature.domain.ItemRepository
+import com.example.app.sampleFeature.domain.model.Item
+import com.example.app.sampleFeature.domain.repository.ItemRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import javax.inject.Inject

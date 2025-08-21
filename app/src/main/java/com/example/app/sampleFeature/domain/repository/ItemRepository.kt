@@ -1,7 +1,8 @@
-package com.example.app.sampleFeature.domain
+package com.example.app.sampleFeature.domain.repository
 
 import com.example.app.core.domain.DataError
 import com.example.app.core.domain.Result
+import com.example.app.sampleFeature.domain.model.Item
 import kotlinx.coroutines.flow.Flow
 
 interface ItemRepository {

@@ -2,7 +2,7 @@ package com.example.app.sampleFeature.data.mappers
 
 import com.example.app.sampleFeature.data.database.entity.ItemEntity
 import com.example.app.sampleFeature.data.dto.ItemDto
-import com.example.app.sampleFeature.domain.Item
+import com.example.app.sampleFeature.domain.model.Item
 
 fun ItemDto.toEntity(existing: ItemEntity?): ItemEntity {
     return ItemEntity(

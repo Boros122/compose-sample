@@ -8,7 +8,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
-import com.example.app.sampleFeature.domain.Item
+import com.example.app.sampleFeature.domain.model.Item
 import com.example.app.sampleFeature.presentation.list.ItemListAction
 import com.example.app.sampleFeature.presentation.list.ItemListState
 import com.example.app.ui.theme.ComposeSampleAppTheme
